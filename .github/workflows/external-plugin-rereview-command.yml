@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   rereview-command:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       !github.event.issue.pull_request &&
       contains(github.event.comment.body, '/re-review-')

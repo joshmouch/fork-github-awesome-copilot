@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: github.event.label.name == 'needs-reviewer'
     steps:
       - name: Record routing request

@@ -35,7 +35,7 @@ permissions: {}
 
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
@@ -130,7 +130,7 @@ jobs:
   route:
     needs: plan
     if: needs.plan.outputs.targets != '' && needs.plan.outputs.targets != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       issues: write

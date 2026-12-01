@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     outputs:
       quality-result: ${{ steps.quality.outputs.quality-result }}
       quality-log-url: ${{ steps.upload-logs.outputs.artifact-url }}

@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   evaluate-submission:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       contains(github.event.issue.labels.*.name, 'external-plugin') ||
       contains(github.event.issue.body, '<!-- external-plugin-submission -->')
@@ -79,7 +79,7 @@ jobs:
       plugin-json: ${{ needs.evaluate-submission.outputs.plugin-json }}
 
   sync-state:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     needs: [evaluate-submission, quality-gates]
     if: always() && needs.evaluate-submission.outputs.should-sync == 'true'
     steps:

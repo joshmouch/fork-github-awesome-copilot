@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   compute-labels:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       github.actor != 'dependabot[bot]' &&
       github.actor != 'github-actions[bot]'

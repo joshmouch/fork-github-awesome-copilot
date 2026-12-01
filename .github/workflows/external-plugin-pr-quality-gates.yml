@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   detect-changed-plugins:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     outputs:
       changed-plugins: ${{ steps.detect.outputs.changed-plugins }}
       changed-count: ${{ steps.detect.outputs.changed-count }}
@@ -88,7 +88,7 @@ jobs:
             core.setOutput('should-run', changedPlugins.length > 0 ? 'true' : 'false');
 
   run-quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     needs: detect-changed-plugins
     if: needs.detect-changed-plugins.outputs.should-run == 'true'
     outputs:
@@ -136,7 +136,7 @@ jobs:
           retention-days: 14
 
   publish-quality-result:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     needs: [detect-changed-plugins, run-quality-gates]
     if: always()
     permissions:

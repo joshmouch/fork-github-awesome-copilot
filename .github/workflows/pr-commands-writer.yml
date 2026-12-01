@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   run-command:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     timeout-minutes: 10
     permissions:
       actions: write

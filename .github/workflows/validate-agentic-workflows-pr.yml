@@ -14,7 +14,7 @@ permissions:
 jobs:
   check-forbidden-files:
     name: Block forbidden files
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     steps:
       - name: Checkout code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -71,7 +71,7 @@ jobs:
   compile-workflows:
     name: Compile and validate
     needs: check-forbidden-files
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     steps:
       - name: Checkout code
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1

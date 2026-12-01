@@ -22,7 +22,7 @@ permissions: {}
 
 jobs:
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       issues: read
@@ -67,7 +67,7 @@ jobs:
   escalate:
     needs: plan
     if: needs.plan.outputs.targets != '' && needs.plan.outputs.targets != '[]'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       issues: write
@@ -126,7 +126,7 @@ jobs:
 
   cleanup:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       issues: write

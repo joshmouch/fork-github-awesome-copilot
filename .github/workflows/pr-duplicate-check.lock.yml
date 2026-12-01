@@ -81,7 +81,7 @@ jobs:
     if: >
       needs.pre_activation.outputs.activated == 'true' && ((github.event_name != 'pull_request' && github.event_name != 'pull_request_review') ||
       github.event.pull_request.stack == null || github.event.pull_request.stack.position == github.event.pull_request.stack.size)
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     permissions:
       actions: read
       contents: read
@@ -387,7 +387,7 @@ jobs:
   agent:
     needs: activation
     if: needs.activation.outputs.daily_ai_credits_exceeded != 'true'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       copilot-requests: write
@@ -1104,7 +1104,7 @@ jobs:
       always() && (needs.agent.result != 'skipped' || needs.activation.outputs.lockdown_check_failed == 'true' ||
       needs.activation.outputs.oauth_token_check_failed == 'true' || needs.activation.outputs.stale_lock_file_failed == 'true' ||
       needs.activation.outputs.daily_ai_credits_exceeded == 'true')
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     permissions:
       actions: write
     concurrency:
@@ -1365,7 +1365,7 @@ jobs:
       - activation
       - agent
     if: always() && needs.agent.result != 'skipped'
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: read
       copilot-requests: write
@@ -1629,7 +1629,7 @@ jobs:
       (github.event_name != 'pull_request' && github.event_name != 'pull_request_review') ||
       github.event.pull_request.stack == null ||
       github.event.pull_request.stack.position == github.event.pull_request.stack.size
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     env:
       GH_AW_RUNTIME_FEATURES: ${{ vars.GH_AW_RUNTIME_FEATURES }}
     outputs:
@@ -1672,7 +1672,7 @@ jobs:
       - agent
       - detection
     if: (!cancelled()) && needs.agent.result != 'skipped' && needs.detection.result == 'success'
-    runs-on: ubuntu-slim
+    runs-on: ai-fleet-amd64
     permissions: {}
     timeout-minutes: 45
     env:

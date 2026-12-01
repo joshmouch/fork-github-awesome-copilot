@@ -29,7 +29,7 @@ jobs:
   # Must not be named submission-gate: the writer treats any other check with that name as tampering.
   evaluate:
     name: evaluate
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     timeout-minutes: 50
     steps:
       # Gate logic and policy come from the base commit so a PR cannot change how it is judged.

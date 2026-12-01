@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   approval-command:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     permissions:
       contents: write
       issues: write
@@ -482,7 +482,7 @@ jobs:
             }
 
   mark-ready-command:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       !github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/mark-ready-for-review')
@@ -598,7 +598,7 @@ jobs:
             }
 
   rerun-intake-parse:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: >-
       !github.event.issue.pull_request &&
       startsWith(github.event.comment.body, '/rerun-intake')
@@ -752,7 +752,7 @@ jobs:
       plugin-json: ${{ needs.rerun-intake-parse.outputs.plugin-json }}
 
   rerun-intake-apply-state:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     needs: [rerun-intake-parse, rerun-intake-quality-gates]
     if: always() && needs.rerun-intake-parse.outputs.should-run == 'true'
     steps:

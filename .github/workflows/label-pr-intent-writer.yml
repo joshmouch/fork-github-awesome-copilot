@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   apply-labels:
-    runs-on: ubuntu-latest
+    runs-on: ai-fleet-amd64
     if: github.event.workflow_run.event == 'pull_request'
     steps:
       - name: Download desired label artifact
